@@ -78,7 +78,7 @@ describe('getString', () => {
         }
       }
 
-      // Should return empty string (truthy check will fail)
+      // Empty string is falsy, so getString falls through to the English fallback
       expect(getString('common.getPro')).toBe('Get Pro')
     })
 

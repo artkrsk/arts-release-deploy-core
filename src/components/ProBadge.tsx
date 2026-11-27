@@ -15,7 +15,6 @@ export const ProBadge = ({
 }: IProBadgeProps): JSX.Element => {
   const badgeText = text || getString('common.getPro')
 
-  /** Determine CSS class based on status */
   const statusClass = status !== 'default' ? ` arts-license-pro-badge_${status}` : ''
   const badgeClassName = `arts-license-pro-badge${statusClass}`
 

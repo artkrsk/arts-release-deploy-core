@@ -223,7 +223,7 @@ describe('usePolling', () => {
       { initialProps: { interval: 1000, enabled: true } }
     )
 
-    // Wait for first tick to ensure interval is active
+    // Advance part of the first interval, so the old timer is mid-cycle when replaced
     act(() => {
       vi.advanceTimersByTime(500)
     })

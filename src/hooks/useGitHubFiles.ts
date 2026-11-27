@@ -29,7 +29,8 @@ export function useGitHubFiles() {
   }
 
   /**
-   * Check for GitHub files and update state
+   * Update `hasGitHubFiles` from the current inputs.
+   * Returns true when the previously linked file was removed or changed.
    */
   const checkForGitHubFiles = () => {
     const fileInputs = document.querySelectorAll(

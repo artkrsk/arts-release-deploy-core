@@ -2,14 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EDD_SELECTORS } from '@/constants'
 import * as injectSyncUI from '@/metabox/inject-sync-ui'
 
-// Type declarations
 declare global {
   interface Window {
     releaseDeployEDD: any
   }
 }
 
-// Mock window.releaseDeployEDD
 const mockWindow = {
   releaseDeployEDD: {
     contexts: {
@@ -44,7 +42,6 @@ Object.defineProperty(window, 'releaseDeployEDD', {
   configurable: true
 })
 
-// Mock timer globals
 const mockSetTimeout = vi.fn((callback, delay) => {
   if (delay === 100) {
     // Execute immediately in test to avoid recursion issues
@@ -121,10 +118,10 @@ describe('inject-sync-ui', () => {
       configurable: true
     })
 
-    // Reset setTimeout mock
+    // Clear pending fake timers
     vi.clearAllTimers()
 
-    // Reset mock implementations
+    // Clear call history only; implementations set with mockImplementation in earlier tests persist
     mockQuerySelector.mockClear()
     mockCreateElement.mockClear()
     mockDispatchEvent.mockClear()
@@ -392,7 +389,7 @@ describe('inject-sync-ui', () => {
       injectVersionSyncUI()
       injectChangelogSyncUI()
 
-      // Each call queries for the field, creates HTML, and triggers events
+      // Each call queries for its field, creates a root element and dispatches the ready event
       // Only successful injections trigger events
       expect(mockQuerySelector).toHaveBeenCalledTimes(3)
       expect(mockDispatchEvent).toHaveBeenCalledTimes(2)
@@ -436,8 +433,7 @@ describe('inject-sync-ui', () => {
       expect(mockQuerySelector).toHaveBeenCalled()
     })
 
-    // Lines 79-80 (Pro/Lite version detection logic) are tested indirectly through the existing tests
-    // The createElement calls and setAttribute calls verify the functionality works correctly
+    // The pro/free root id suffix is not asserted here; these tests only check that injection runs for each flag value
   })
 
   describe('DOM insertion fallbacks', () => {

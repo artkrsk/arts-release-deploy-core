@@ -274,7 +274,7 @@ describe('GitHubService', () => {
 
   describe('Static API (GitHubService)', () => {
     it('should provide static-like API for backward compatibility', async () => {
-      // This tests that the default export works as expected
+      // The named GitHubService export must keep the static-style methods
       expect(typeof GitHubService.testFile).toBe('function')
       expect(typeof GitHubService.testConnection).toBe('function')
       expect(typeof GitHubService.getRateLimit).toBe('function')

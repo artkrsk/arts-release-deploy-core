@@ -44,7 +44,6 @@ export function useFileInputMonitor({
       if (newValue === lastValue) return
       lastValue = newValue
 
-      // Clear old timer
       if (debounceTimer) {
         clearTimeout(debounceTimer)
       }
@@ -65,7 +64,6 @@ export function useFileInputMonitor({
       }
     }
 
-    // Setup event listeners
     fileInput.addEventListener('input', handleInputChange)
     fileInput.addEventListener('change', handleInputChange)
 

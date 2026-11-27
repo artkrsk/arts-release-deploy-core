@@ -18,7 +18,6 @@ describe('useTokenValidation', () => {
   let mockGitHubService: any
 
   beforeEach(() => {
-    // Create fresh mock for each test
     mockGitHubService = {
       testConnection: vi.fn(),
       getRateLimit: vi.fn(),
@@ -238,15 +237,12 @@ describe('useTokenValidation', () => {
         result.current.validateToken(mockToken)
       })
 
-      // Check intermediate state
       expect(result.current.status).toBe('checking')
 
-      // Resolve the promise
       await act(async () => {
         resolveConnection?.(true)
       })
 
-      // Wait for state to update
       await waitFor(() => {
         expect(result.current.status).toBe('valid')
       })
@@ -274,7 +270,6 @@ describe('useTokenValidation', () => {
         expect(result.current.status).toBe('valid')
       })
 
-      // Clear mocks
       mockGitHubService.testConnection.mockClear()
       mockGitHubService.getRateLimit.mockClear()
 
@@ -378,7 +373,6 @@ describe('useTokenValidation', () => {
       // Should only be called once
       expect(mockGitHubService.testConnection).toHaveBeenCalledTimes(1)
 
-      // Resolve the promise
       await act(async () => {
         resolveRateLimit?.(mockRateLimit)
       })
@@ -408,9 +402,8 @@ describe('useTokenValidation', () => {
     })
 
     it('should manage isLoadingRateLimit flag correctly', async () => {
-      // Test that isLoadingRateLimit is properly managed
-      // We can't easily test the intermediate state due to React batching,
-      // but we can verify it starts false and ends false after refresh
+      // The true state mid-refresh is covered in 'should not refresh when loading rate limit';
+      // here we only verify the flag starts false and ends false after validate and refresh
       mockGitHubService.testConnection.mockResolvedValue(true)
       mockGitHubService.getRateLimit.mockResolvedValue(mockRateLimit)
 
@@ -424,10 +417,8 @@ describe('useTokenValidation', () => {
         })
       )
 
-      // Initial state should not be loading
       expect(result.current.isLoadingRateLimit).toBe(false)
 
-      // Validate token first
       await act(async () => {
         await result.current.validateToken(mockToken)
       })
@@ -435,7 +426,6 @@ describe('useTokenValidation', () => {
       expect(result.current.status).toBe('valid')
       expect(result.current.isLoadingRateLimit).toBe(false)
 
-      // After a refresh, loading should be back to false
       await act(async () => {
         await result.current.refreshStatus(mockToken)
       })
@@ -443,7 +433,6 @@ describe('useTokenValidation', () => {
       expect(result.current.isLoadingRateLimit).toBe(false)
       expect(result.current.status).toBe('valid')
 
-      // Verify the service was called correctly
       expect(mockGitHubService.testConnection).toHaveBeenCalledTimes(2)
       expect(mockGitHubService.getRateLimit).toHaveBeenCalledTimes(2)
     })

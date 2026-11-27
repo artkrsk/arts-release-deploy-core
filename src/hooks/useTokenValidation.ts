@@ -59,7 +59,7 @@ export function useTokenValidation({
       return
     }
 
-    // Only refresh if we have a valid token
+    // Nothing to refresh without a token or a PHP-constant token
     if (!token && !isConstantDefined) {
       return
     }

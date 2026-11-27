@@ -1,6 +1,6 @@
 import { GITHUB_PROTOCOL } from '../constants'
 
-/** Parse GitHub URL to extract components */
+/** Parse an `edd-release-deploy://owner/repo/release/filename` URL; null unless all four segments exist */
 export function parseGitHubUrl(url: string): {
   owner?: string
   repo?: string
@@ -26,7 +26,7 @@ export function parseGitHubUrl(url: string): {
   return null
 }
 
-/** Build GitHub URL from components */
+/** Build an `edd-release-deploy://` URL; `repo` is `owner/repo` (inverse of parseGitHubUrl) */
 export function buildGitHubUrl(repo: string, release: string | 'latest', filename: string): string {
   return `${GITHUB_PROTOCOL}${repo}/${release}/${filename}`
 }

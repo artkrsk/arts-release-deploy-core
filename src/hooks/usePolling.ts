@@ -37,9 +37,6 @@ export function usePolling(callback: () => void, interval: number, enabled: bool
     }
   }, [interval, enabled])
 
-  /**
-   * Manually stop the polling
-   */
   const stopPolling = () => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current)
@@ -47,9 +44,6 @@ export function usePolling(callback: () => void, interval: number, enabled: bool
     }
   }
 
-  /**
-   * Manually trigger the callback
-   */
   const trigger = () => {
     callbackRef.current()
   }
@@ -80,17 +74,11 @@ export function useTimeouts() {
     return timeoutId
   }
 
-  /**
-   * Clear a specific timeout
-   */
   const clearTrackedTimeout = (timeoutId: NodeJS.Timeout) => {
     clearTimeout(timeoutId)
     timeoutsRef.current.delete(timeoutId)
   }
 
-  /**
-   * Clear all tracked timeouts
-   */
   const clearAllTimeouts = () => {
     timeoutsRef.current.forEach(clearTimeout)
     timeoutsRef.current.clear()

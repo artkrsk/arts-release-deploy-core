@@ -3,8 +3,6 @@ import { TokenField } from './TokenField'
 
 const { useState } = wp.element
 
-/** Settings app component */
-
 export const SettingsApp = (): JSX.Element => {
   const [token, setToken] = useState(window.releaseDeployEDD?.contexts?.settings?.token || '')
 

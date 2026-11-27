@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProBadge } from '../../src/components/ProBadge'
 import * as utilsModule from '../../src/utils/getString'
 
-// Mock the getString utility
 vi.mock('../../src/utils/getString', () => ({
   getString: vi.fn((key: string) => {
     const translations: Record<string, string> = {

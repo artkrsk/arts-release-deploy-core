@@ -5,7 +5,6 @@ import { GITHUB_PROTOCOL } from '@/constants'
 import type { IFileValidationResult } from '@/interfaces'
 import { FileStatus } from '@/metabox/FileStatus'
 
-// Mock dependencies
 vi.mock('@/hooks/useFileValidation', () => ({
   useFileValidation: vi.fn()
 }))
@@ -57,7 +56,6 @@ describe('FileStatus', () => {
   beforeEach(() => {
     vi.clearAllMocks()
 
-    // Setup window.releaseDeployEDD
     Object.defineProperty(window, 'releaseDeployEDD', {
       writable: true,
       configurable: true,
@@ -73,7 +71,6 @@ describe('FileStatus', () => {
       }
     })
 
-    // Default mock implementations
     mockUseFileValidation = {
       status: 'idle',
       result: null,
@@ -325,7 +322,6 @@ describe('FileStatus', () => {
 
       rerender(<FileStatus fileUrl={mockFileUrl} />)
 
-      // The component should test the new URL
       expect(mockUseFileValidation.testFile).toHaveBeenCalledWith(
         `${GITHUB_PROTOCOL}owner/repo/v2.0.0/release.zip`
       )
@@ -372,14 +368,12 @@ describe('FileStatus', () => {
       vi.mocked(useFileInputMonitor).mockReturnValue(mockUseFileInputMonitor)
       rerender(<FileStatus fileUrl={mockFileUrl} />)
 
-      // Should test the new URL
       expect(mockUseFileValidation.testFile).toHaveBeenCalledWith(newUrl)
     })
 
     it('should test URL immediately when component mounts with GitHub URL', () => {
       render(<FileStatus fileUrl={mockFileUrl} />)
 
-      // Should test the initial GitHub URL
       expect(mockUseFileValidation.testFile).toHaveBeenCalledWith(mockFileUrl)
     })
 
@@ -405,7 +399,6 @@ describe('FileStatus', () => {
 
       rerender(<FileStatus fileUrl={mockFileUrl} />)
 
-      // Should test the new URL
       expect(mockUseFileValidation.testFile).toHaveBeenCalledWith(newUrl)
       expect(mockUseFileValidation.testFile).toHaveBeenCalledTimes(1)
     })
@@ -588,7 +581,6 @@ describe('FileStatus', () => {
     })
 
     it('should handle missing WordPress globals gracefully', () => {
-      // Mock missing WordPress globals
       Object.defineProperty(window, 'releaseDeployEDD', {
         writable: true,
         configurable: true,

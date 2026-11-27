@@ -15,7 +15,6 @@ export const FileStatus = ({
     window.releaseDeployEDD?.contexts?.browser?.nonce ||
     ''
 
-  /** Use file validation hook for testing logic */
   const { status, result, error, errorCode, testFile } = useFileValidation({
     fileUrl: initialUrl,
     ajaxUrl,

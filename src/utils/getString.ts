@@ -6,7 +6,7 @@ import type { IStringKeys } from '../interfaces/IStringKeys'
  * Falls back to English defaults if translation is not found
  *
  * @param key - Translation key from IStringKeys
- * @returns Translated string or English fallback
+ * @returns Translated string, English fallback, or the key itself when neither exists
  */
 export const getString = (key: keyof IStringKeys): string => {
   // Access global config passed from PHP backend
@@ -14,6 +14,6 @@ export const getString = (key: keyof IStringKeys): string => {
     return window.releaseDeployEDD.strings[key]
   }
 
-  // Fallback to English defaults for development/testing
+  // Key missing from the backend strings (partial translation, or no config at all): use English defaults
   return TRANSLATION_FALLBACKS[key] || key
 }

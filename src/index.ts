@@ -1,5 +1,3 @@
-// Types
-
 // Changelog Sync (stub)
 export * from './changelog-sync'
 // Components

@@ -6,7 +6,7 @@ import { VersionSync } from './VersionSync'
 
 const { render } = wp.element
 
-/** Initialize version sync component */
+/** Mount into the root div that inject-sync-ui creates; no-op when it is absent */
 export const initVersionSync = () => {
   const container = document.getElementById('release-deploy-edd-version-sync-free-root')
   if (!container) {
@@ -17,9 +17,7 @@ export const initVersionSync = () => {
   const nonce = container.dataset.nonce || ''
   const ajaxUrl = container.dataset.ajaxUrl || (window as any).ajaxurl
 
-  // if (!downloadId || downloadId <= 0 || !nonce || !ajaxUrl) {
-  //   return
-  // }
+  // No data guard: the free VersionSync badge ignores these props
 
   render(
     <VersionSync

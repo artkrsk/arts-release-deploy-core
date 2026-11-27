@@ -4,9 +4,9 @@ export interface IUseFileInputMonitorConfig {
   initialUrl: string
   /** Root element to find input relative to */
   rootElement?: HTMLElement
-  /** Callback when URL changes */
+  /** Callback when URL changes (debounced for GitHub URLs, immediate otherwise) */
   onUrlChange: (url: string) => void
-  /** Debounce delay in milliseconds */
+  /** Debounce delay in milliseconds, applied to GitHub URLs only */
   debounceDelay?: number
   /** Poll interval in milliseconds */
   pollInterval?: number

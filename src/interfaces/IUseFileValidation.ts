@@ -9,7 +9,7 @@ export interface IUseFileValidationConfig {
   ajaxUrl: string
   /** WordPress nonce for security */
   nonce: string
-  /** Whether validation is enabled */
+  /** Not read by useFileValidation; validation only runs through testFile */
   enabled?: boolean
   /** Optional GitHub service for dependency injection */
   gitHubService?: typeof GitHubService

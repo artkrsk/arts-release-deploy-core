@@ -11,7 +11,6 @@ describe('useGitHubFiles', () => {
     vi.clearAllMocks()
     vi.useFakeTimers()
 
-    // Mock DOM structure
     document.body.innerHTML = ''
   })
 
@@ -191,7 +190,7 @@ describe('useGitHubFiles', () => {
 
       // Initial check should have found the GitHub file
       expect(result.current.hasGitHubFiles).toBe(true)
-      // Note: linkedGitHubFileRef is only set when checkForGitHubFiles is called manually
+      // The hook never assigns linkedGitHubFileRef (it only clears it), so it stays null here
       expect(result.current.getFirstGitHubFile()).toBe(mockGitHubUrl)
     })
 
@@ -775,8 +774,8 @@ describe('useGitHubFiles', () => {
       // Should detect the change and update state
       expect(result.current.hasGitHubFiles).toBe(true)
 
-      // The callback may or may not be called depending on exact implementation
-      // The important thing is that the polling mechanism works and state is updated
+      // onFileChange is not asserted: it fires only when checkForGitHubFiles() reports a linked-file
+      // change, and linkedGitHubFileRef is null here
 
       // Cleanup
       clearInterval(pollInterval)

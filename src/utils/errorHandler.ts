@@ -2,7 +2,7 @@ import type { ErrorOptions } from '../interfaces'
 import type { ErrorContext } from '../types'
 
 /**
- * Centralized error handler for consistent error logging and user notification
+ * Centralized error handler for consistent error logging
  * Text-domain agnostic for use in both Lite and Pro versions
  *
  * @param error - The error object or message
@@ -28,7 +28,7 @@ export function handleError(
     console.error(consoleMessage, details || '')
   }
 
-  // Show user notification if requested
+  // Despite the option name, "notify" only warns in the console; no UI notice is shown
   if (notify) {
     console.warn(`[${context}] ${errorMessage}`)
   }

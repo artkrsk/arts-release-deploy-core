@@ -47,7 +47,6 @@ export function useFileValidation({
     try {
       const testResult = await gitHubService.testFile(ajaxUrl, nonce, url, abortController.signal)
 
-      // Check if this test was aborted
       if (abortController.signal.aborted) {
         return
       }
@@ -57,7 +56,6 @@ export function useFileValidation({
         setResult(testResult)
       }
     } catch (e: any) {
-      // Check if error is due to abort
       if (e.name === 'AbortError') {
         return
       }

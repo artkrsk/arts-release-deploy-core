@@ -286,7 +286,7 @@ describe('TokenField', () => {
         fireEvent.click(statusContainer)
       }
 
-      // Should call refreshStatus with the initial value when current value is empty
+      // The value state is seeded from initialValue, so refreshStatus receives it (the empty-value fallback is not reached)
       await waitFor(() => {
         expect(mockUseTokenValidation.refreshStatus).toHaveBeenCalledWith('github_pat_initial')
       })

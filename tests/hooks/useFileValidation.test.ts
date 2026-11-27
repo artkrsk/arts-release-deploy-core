@@ -15,7 +15,6 @@ describe('useFileValidation', () => {
   let mockGitHubService: any
 
   beforeEach(() => {
-    // Create fresh mock for each test
     mockGitHubService = {
       testFile: vi.fn(),
       testConnection: vi.fn(),
@@ -52,13 +51,11 @@ describe('useFileValidation', () => {
         })
       )
 
-      // The hook doesn't check 'enabled' in testFile - it always runs
-      // This is actually correct behavior as testFile can be called manually
+      // testFile never reads `enabled`, so a manual call always reaches the service
       await act(async () => {
         await result.current.testFile()
       })
 
-      // The enabled prop doesn't prevent manual testFile calls
       expect(mockGitHubService.testFile).toHaveBeenCalled()
     })
   })
@@ -327,7 +324,8 @@ describe('useFileValidation', () => {
       })
 
       expect(result.current.status).toBe('error')
-      // The hook processes the error and returns the actual processed message
+      // Entities are decoded one level only ('&amp;quot;' -> '&quot;', '&quot;' -> '"'), and the
+      // result lacks the exact 'Repository not found' substring, so it is not simplified
       expect(result.current.error).toBe('Repository &quot;user/repo" not found')
     })
 
@@ -350,7 +348,8 @@ describe('useFileValidation', () => {
       })
 
       expect(result.current.status).toBe('error')
-      // The hook processes the error and returns the actual processed message
+      // Entities are decoded one level only ('&amp;quot;' -> '&quot;', '&quot;' -> '"'), and the
+      // result lacks the exact 'Asset not found' substring, so it is not simplified
       expect(result.current.error).toBe('Asset &quot;example.zip" not found')
     })
 
@@ -373,7 +372,7 @@ describe('useFileValidation', () => {
       })
 
       expect(result.current.status).toBe('error')
-      // After HTML entity decoding, it should match "not found in repository" pattern and be simplified
+      // The 'not found in repository' check runs before entity decoding, so the raw message is simplified directly
       expect(result.current.error).toBe('Release not found')
     })
 
@@ -396,8 +395,8 @@ describe('useFileValidation', () => {
       })
 
       expect(result.current.status).toBe('error')
-      // After HTML entity decoding, the decoded message doesn't match exact pattern
-      // The hook keeps the original message with HTML entities
+      // Entities are decoded one level only ('&amp;quot;' -> '&quot;'), and the result lacks the
+      // exact 'Repository not found' substring, so it is not simplified
       expect(result.current.error).toBe('Repository &quot;user/repo&quot; not found')
     })
 
@@ -420,8 +419,8 @@ describe('useFileValidation', () => {
       })
 
       expect(result.current.status).toBe('error')
-      // After HTML entity decoding, the decoded message doesn't match exact pattern
-      // The hook keeps the original message with HTML entities
+      // Entities are decoded one level only ('&amp;quot;' -> '&quot;'), and the result lacks the
+      // exact 'Asset not found' substring, so it is not simplified
       expect(result.current.error).toBe('Asset &quot;release.zip&quot; not found')
     })
 
@@ -537,10 +536,7 @@ describe('useFileValidation', () => {
         await result.current.testFile()
       })
 
-      // When aborted, the hook returns early without updating state
-      // So status remains 'testing' since it was set at the beginning
-      // Looking at the implementation, abort errors don't reset state to idle
-      // they just return early, leaving status as 'testing'
+      // AbortError returns early without touching state, so status stays 'testing' (set before the call)
       expect(result.current.status).toBe('testing')
       expect(result.current.error).toBeNull()
     })

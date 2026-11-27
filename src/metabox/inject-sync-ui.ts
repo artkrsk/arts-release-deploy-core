@@ -17,7 +17,7 @@ export function injectVersionSyncUI(): void {
     return
   }
 
-  // Wait for EDD SL metabox to render
+  // Defer the lookup; the 100ms delay is a heuristic
   setTimeout(() => {
     const versionField = document.querySelector(EDD_SELECTORS.VERSION_FIELD) as HTMLElement
     if (!versionField) {
@@ -76,7 +76,7 @@ export function injectChangelogSyncUI(): void {
     rootElement.id = `release-deploy-edd-changelog-sync-${rootSuffix}-root`
     rootElement.className = 'release-deploy-edd-sync-root'
 
-    // Insert after the changelog label
+    // Append inside the changelog label
     const changelogLabel = document.querySelector(EDD_SELECTORS.CHANGELOG_LABEL) as HTMLElement
     if (changelogLabel) {
       changelogLabel.appendChild(rootElement)

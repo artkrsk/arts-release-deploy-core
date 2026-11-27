@@ -10,7 +10,6 @@ const mockWpElement = {
 // Setup global mocks BEFORE any module imports
 vi.stubGlobal('wp', { element: mockWpElement })
 
-// Mock the ChangelogSync component
 vi.mock('@/changelog-sync/ChangelogSync', () => ({
   ChangelogSync: vi.fn(() => null)
 }))
@@ -20,7 +19,7 @@ describe('changelog-sync/init', () => {
   let MockChangelogSync: any
 
   beforeAll(async () => {
-    // Clear module cache and import dynamically
+    // init.tsx destructures wp.element.render at module load, so import it only after the stub
     vi.resetModules()
     const initModule = await import('@/changelog-sync/init')
     const componentModule = await import('@/changelog-sync/ChangelogSync')

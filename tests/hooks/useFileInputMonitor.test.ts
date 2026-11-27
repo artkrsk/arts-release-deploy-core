@@ -262,7 +262,7 @@ describe('useFileInputMonitor', () => {
         })
       )
 
-      // Simulate rapid calls (this would normally be triggered by DOM events)
+      // Calls the callback directly; the hook is not involved in these calls
       countingCallback()
       countingCallback()
       countingCallback()
@@ -545,7 +545,7 @@ describe('useFileInputMonitor', () => {
         unmount()
       }
 
-      // If we got here without errors, memory management is working
+      // No leak is measured; this only checks that repeated mount/unmount does not throw
       expect(true).toBe(true)
     })
   })
@@ -568,7 +568,7 @@ describe('useFileInputMonitor', () => {
       mockWrapper.appendChild(mockFileInput)
       mockStatusElement.appendChild(mockWrapper)
 
-      // Mock the closest method
+      // The wrapper is a child of the status element here, so the real closest() would not find it
       mockStatusElement.closest = vi.fn().mockReturnValue(mockWrapper)
     })
 
@@ -664,7 +664,7 @@ describe('useFileInputMonitor', () => {
       mockWrapper.appendChild(mockFileInput)
       mockStatusElement.appendChild(mockWrapper)
 
-      // Mock the closest method
+      // The wrapper is a child of the status element here, so the real closest() would not find it
       mockStatusElement.closest = vi.fn().mockReturnValue(mockWrapper)
     })
 
@@ -809,7 +809,7 @@ describe('useFileInputMonitor', () => {
       mockWrapper.appendChild(mockFileInput)
       mockStatusElement.appendChild(mockWrapper)
 
-      // Mock the closest method
+      // The wrapper is a child of the status element here, so the real closest() would not find it
       mockStatusElement.closest = vi.fn().mockReturnValue(mockWrapper)
     })
 
@@ -923,7 +923,7 @@ describe('useFileInputMonitor', () => {
       addEventListenerSpy = vi.spyOn(mockFileInput, 'addEventListener')
       removeEventListenerSpy = vi.spyOn(mockFileInput, 'removeEventListener')
 
-      // Mock the closest method
+      // The wrapper is a child of the status element here, so the real closest() would not find it
       mockStatusElement.closest = vi.fn().mockReturnValue(mockWrapper)
     })
 
@@ -1114,7 +1114,7 @@ describe('useFileInputMonitor', () => {
       mockWrapper.appendChild(mockFileInput)
       mockStatusElement.appendChild(mockWrapper)
 
-      // Mock the closest method
+      // The wrapper is a child of the status element here, so the real closest() would not find it
       mockStatusElement.closest = vi.fn().mockReturnValue(mockWrapper)
 
       const { unmount } = renderHook(() =>
@@ -1133,7 +1133,7 @@ describe('useFileInputMonitor', () => {
         mockFileInput.dispatchEvent(new Event('input', { bubbles: true }))
       })
 
-      // Unmount before debounce completes to test isMountedRef.current protection
+      // Unmount before debounce completes (cleanup also clears the timer, so the isMountedRef guard is a second line of defense)
       unmount()
 
       // Fast-forward time - callback should not execute due to unmount protection

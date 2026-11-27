@@ -15,7 +15,6 @@ export const TokenField = ({ initialValue, onChange }: ITokenFieldProps): JSX.El
   const ajaxUrl = window.releaseDeployEDD.ajaxUrl
   const nonce = window.releaseDeployEDD.contexts.settings?.nonce || ''
 
-  /** Use validation hook for business logic */
   const { status, rateLimit, isLoadingRateLimit, validateToken, refreshStatus } =
     useTokenValidation({
       initialToken: initialValue,

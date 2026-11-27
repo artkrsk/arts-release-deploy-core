@@ -1,4 +1,4 @@
-/** Error context types for error handling */
+/** Origin of an error: used as the console log prefix and as the key of getContextLabel */
 export type ErrorContext =
   | 'version-sync'
   | 'changelog-sync'

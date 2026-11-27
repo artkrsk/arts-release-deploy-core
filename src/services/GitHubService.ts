@@ -39,7 +39,7 @@ class GitHubServiceClass {
     return formData
   }
 
-  /** Test if a GitHub file exists and get its info */
+  /** Test if a GitHub file exists and get its info; throws on failure, with the server `code` on the error when present */
   async testFile(
     ajaxUrl: string,
     nonce: string,
@@ -95,7 +95,7 @@ class GitHubServiceClass {
     return data.success
   }
 
-  /** Get GitHub API rate limit */
+  /** Get GitHub API rate limit; best-effort, returns null on any failure instead of throwing */
   async getRateLimit(ajaxUrl: string, nonce: string, token = ''): Promise<IRateLimit | null> {
     const formData = this.createFormData(this.actions.GET_RATE_LIMIT, nonce, {
       token
