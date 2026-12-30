@@ -1,4 +1,3 @@
-import DOMPurify from 'dompurify';
 import { useEffect, useRef, useState } from 'react';
 import { GitHubService } from '../services';
 import { getString } from '../utils';
@@ -33,7 +32,6 @@ export function useFileValidation({ fileUrl, ajaxUrl, nonce, gitHubService = Git
         }
         try {
             const testResult = await gitHubService.testFile(ajaxUrl, nonce, url, abortController.signal);
-            // Check if this test was aborted
             if (abortController.signal.aborted) {
                 return;
             }
@@ -43,7 +41,6 @@ export function useFileValidation({ fileUrl, ajaxUrl, nonce, gitHubService = Git
             }
         }
         catch (e) {
-            // Check if error is due to abort
             if (e.name === 'AbortError') {
                 return;
             }
@@ -63,10 +60,10 @@ export function useFileValidation({ fileUrl, ajaxUrl, nonce, gitHubService = Git
                     errorMessage = 'File not found';
                 }
                 else if (errorMessage.includes('&quot;') || errorMessage.includes('&amp;')) {
-                    // Decode HTML entities if present using DOMPurify (XSS-safe)
-                    const sanitizedMessage = DOMPurify.sanitize(errorMessage);
+                    // Decode HTML entities if present. A textarea holds only text, so markup in the message
+                    // stays text: it creates no element and runs nothing
                     const textarea = document.createElement('textarea');
-                    textarea.innerHTML = sanitizedMessage;
+                    textarea.innerHTML = errorMessage;
                     errorMessage = textarea.value;
                     // Still simplify if it's about not found
                     if (errorMessage.includes('not found in repository')) {
