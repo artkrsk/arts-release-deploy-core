@@ -57,8 +57,5 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "biome ci ."
-  },
-  "dependencies": {
-    "dompurify": "^3.3.0"
   }
 }

@@ -1,4 +1,3 @@
-import DOMPurify from 'dompurify'
 import { useEffect, useRef, useState } from 'react'
 import type { IUseFileValidationConfig, IUseFileValidationReturn } from '../interfaces'
 import { GitHubService } from '../services'
@@ -75,10 +74,10 @@ export function useFileValidation({
         } else if (errorMessage.includes('Asset not found')) {
           errorMessage = 'File not found'
         } else if (errorMessage.includes('&quot;') || errorMessage.includes('&amp;')) {
-          // Decode HTML entities if present using DOMPurify (XSS-safe)
-          const sanitizedMessage = DOMPurify.sanitize(errorMessage)
+          // Decode HTML entities if present. A textarea holds only text, so markup in the message
+          // stays text: it creates no element and runs nothing
           const textarea = document.createElement('textarea')
-          textarea.innerHTML = sanitizedMessage
+          textarea.innerHTML = errorMessage
           errorMessage = textarea.value
 
           // Still simplify if it's about not found

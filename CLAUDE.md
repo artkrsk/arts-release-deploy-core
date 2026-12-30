@@ -79,9 +79,8 @@ Only the load-bearing parts; each area's detail lives in its own files.
 
 ## Dependencies
 
-Runtime dep: `dompurify` (XSS-safe decoding of API error messages in `useFileValidation`). Peers
-(host-provided): `@wordpress/element`, `@wordpress/api-fetch`, `@wordpress/i18n`, `react`,
-`react-dom`. Build/test: esbuild, sass, typescript, vitest + @testing-library, jsdom.
+No runtime deps. Peers (host-provided): `@wordpress/element`, `@wordpress/api-fetch`,
+`@wordpress/i18n`, `react`, `react-dom`. Build/test: esbuild, sass, typescript, vitest + @testing-library, jsdom.
 
 ## Testing
 
